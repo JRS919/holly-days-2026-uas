@@ -28,7 +28,7 @@ header{background:var(--navy);color:#fff;border-bottom:4px solid var(--red)}
 <style>
 main{max-width:1240px;margin:auto;padding:14px 16px 28px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
-.mapw{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;height:min(70vh,660px);min-height:400px}
+.mapw{order:1;position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;height:min(70vh,660px);min-height:400px}
 #map{position:absolute;inset:0;background:#222}
 .leaflet-tooltip.tag{border:0;border-radius:5px;color:#fff;font:700 12px Inter,sans-serif;padding:2px 7px;box-shadow:0 1px 4px #0006}
 .leaflet-tooltip.tag:before{display:none}
@@ -40,7 +40,7 @@ main{max-width:1240px;margin:auto;padding:14px 16px 28px;display:grid;grid-templ
 .zm{position:absolute;right:10px;top:10px;display:grid;gap:6px}
 .zm button{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer}
 .note{position:absolute;left:12px;bottom:8px;font-size:12px;color:var(--mute)}
-.ctl{grid-column:1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.ctl{grid-column:1;order:2;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
 .btn.pri{background:var(--red);border-color:var(--red);color:#fff;min-width:96px}
@@ -54,13 +54,30 @@ label.ck{display:flex;gap:6px;align-items:center;font-size:14px;min-height:44px}
 .lane em{position:absolute;left:-74px;width:70px;top:-1px;font:600 10.5px/14px Inter;font-style:normal;color:var(--mute);pointer-events:none;z-index:1}
 .step{position:absolute;top:0;bottom:26px;border-left:2px dashed var(--ink);opacity:.7}
 .ticks{margin-left:74px;display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:2px}
+.sm{display:none}
+@media(max-width:700px){
+.hd{padding:8px 12px;gap:10px}.hd img{height:44px}.hd h1{font-size:18px}.hd p{font-size:12px;line-height:1.35}
+main{padding:8px 8px 20px;gap:10px}
+.mapw{height:56vh;height:56svh;min-height:300px;border-radius:8px}
+.clock{left:8px;top:8px;padding:4px 9px}.clock b{font-size:18px}.clock span{font-size:11px}
+.ctl{padding:10px}.row{gap:6px}
+.btn{padding:0 11px;font-size:14px}.btn.pri{flex:1 1 40%;font-size:16px}
+.lg{display:none}.sm{display:inline}
+label.ck{font-size:13.5px;min-height:40px;margin-right:6px}
+.tl{margin-left:54px;height:72px}.lane em{left:-54px;width:50px;font-size:10px}
+.ticks{margin-left:54px;font-size:11px}.ticks span:nth-child(even){visibility:hidden}
+.tl input{height:36px}
+.card{padding:12px}.card h2{font-size:16px}
+.ac dd{font-size:15px}.ac .n{font-size:14px}
+.leaflet-tooltip.tag{font-size:11px;padding:1px 5px}.leaflet-tooltip.pl{font-size:10.5px}
+}
 </style>
 <main>
 <div class="mapw" id="mw"><div id="map"></div>
 <div class="clock"><b id="clk">--:--:--</b><span id="phase">Before step-off</span></div>
 </div>
 <style>
-aside{display:grid;gap:12px;align-content:start;grid-row:span 2}
+aside{display:grid;gap:12px;align-content:start;grid-row:span 2;order:3}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
 .card h2{font-size:17px;margin-bottom:8px}
 .ac{border-top:1px solid var(--line);padding:10px 0 4px}
@@ -71,25 +88,26 @@ aside{display:grid;gap:12px;align-content:start;grid-row:span 2}
 .st.on{background:#16a34a;color:#fff}
 .ac dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:6px 0 0;gap:4px}
 .ac dt{font-size:11.5px;color:var(--mute)}.ac dd{margin:0;font:700 17px/1.2 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.key summary{list-style:none;cursor:pointer}.key summary::-webkit-details-marker{display:none}.key summary h2{display:flex;justify-content:space-between;align-items:center;margin:0}.key[open] summary h2{margin-bottom:8px}.key summary h2::after{content:"▾";font-size:14px;color:var(--mute)}.key:not([open]) summary h2::after{content:"▸"}
 .key div{display:flex;gap:10px;align-items:center;font-size:13.5px;padding:3px 0}
 @media(max-width:900px){aside{grid-row:auto}}
 </style>
 <aside>
 <div class="card"><h2>Aircraft right now</h2><div id="live"></div></div>
-<div class="card key"><h2>Key</h2>
+<details class="card key" id="key" open><summary><h2>Key</h2></summary>
 <div><span class="sw" style="border-color:#3b82f6"></span>Drone 19, before step-off: towers, rooftops, route clears</div>
 <div><span class="sw" style="border-color:var(--red)"></span>Drone 19, parade overwatch from 10:00</div>
 <div><span class="sw" style="border-color:var(--amber);border-top-style:dashed"></span>Non-public-safety drone, not part of the operation</div>
 <div><span style="color:var(--amber);font-weight:700;width:26px;text-align:center">✕</span>Non-public-safety pilot location</div>
 <div><span style="color:var(--gold);font-size:18px;width:26px;text-align:center">★</span>Launch: Mamma Mia's rooftop</div>
-<p style="font-size:12px;color:var(--mute);margin:8px 0 0">Imagery © Esri. Positions and heights come from Remote ID broadcasts. Height is above each drone's takeoff point. A drone disappears where its signal was not received.</p></div>
+<p style="font-size:12px;color:var(--mute);margin:8px 0 0">Imagery © Esri. Positions and heights come from Remote ID broadcasts. Height is above each drone's takeoff point. A drone disappears where its signal was not received.</p></details>
 </aside>
 <div class="ctl">
 <div class="row">
 <button class="btn pri" id="play">Play</button>
 <select id="spd" aria-label="Playback speed"><option value="30">30×</option><option value="60" selected>60×</option><option value="120">120×</option><option value="300">300×</option></select>
-<button class="btn" data-j="08:44:00">Start</button><button class="btn" data-j="09:58:30">Step-off</button><button class="btn" data-j="10:16:00">Both outside drones</button>
-<label class="ck"><input type="checkbox" id="full" checked> Show full tracks so far</label>
+<button class="btn" data-j="08:44:00">Start</button><button class="btn" data-j="09:58:30">Step-off</button><button class="btn" data-j="10:16:00"><span class="lg">Both outside drones</span><span class="sm">Outside drones</span></button>
+<label class="ck"><input type="checkbox" id="full" checked> Full tracks</label><label class="ck"><input type="checkbox" id="fol"> Follow Drone 19</label>
 </div>
 <div class="tl" id="tl"><input type="range" id="sl" min="0" max="1000" step="1" value="0" aria-label="Playback time"></div>
 <div class="ticks" id="tk"></div>
@@ -109,7 +127,8 @@ const toSec=h=>{const [a,b,c]=h.split(':').map(Number);const base=new Date(T0*10
 const STEP=toSec('10:00:00'), TS=toSec('08:40:00'), TE=toSec('11:55:00');
 let t=TS, playing=false, last=0;
 
-const map=L.map('map',{zoomControl:true,preferCanvas:true});
+const map=L.map('map',{zoomControl:false,preferCanvas:true,tap:false});L.control.zoom({position:'topright'}).addTo(map);
+const mob=matchMedia('(max-width:700px)').matches;if(mob)document.getElementById('key').open=false;
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:19,attribution:'Imagery &copy; Esri, Maxar, Earthstar Geographics'}).addTo(map);
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:19,opacity:.7}).addTo(map);
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:19}).addTo(map);
@@ -133,7 +152,8 @@ for(const a of AC){
  a.mk.bindTooltip('',{permanent:true,direction:'right',offset:[10,0],className:'tag'});
 }
 const all=AC.flatMap(a=>a.segs.flat().map(p=>[p[1],p[2]]));
-const fit=()=>map.fitBounds(L.latLngBounds(all).pad(0.08));
+const fit=()=>map.fitBounds(L.latLngBounds(all),{padding:mob?[12,12]:[30,30]});
+new ResizeObserver(()=>map.invalidateSize()).observe(document.getElementById('mw'));
 function posAt(a,tt){for(const s of a.segs){if(tt<s[0][0]||tt>s[s.length-1][0])continue;let lo=0,hi=s.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(s[m][0]<=tt)lo=m;else hi=m}
  const p=s[lo],q=s[hi],f=q[0]>p[0]?(tt-p[0])/(q[0]-p[0]):0,I=(i)=>p[i]+(q[i]-p[i])*f;
  return{lat:I(1),lon:I(2),x:I(4),y:I(5),h:p[3]!=null&&q[3]!=null?Math.round(I(3)):p[3]}}return null}
@@ -146,6 +166,7 @@ function draw(){
  for(const a of AC){const q=posAt(a,t);if(!q){if(map.hasLayer(a.mk))a.mk.remove();continue}
   const c=a.ps?(t<STEP?COL.pre:COL.par):COL.np;a.mk.setLatLng([q.lat,q.lon]).setStyle({fillColor:c});if(!map.hasLayer(a.mk))a.mk.addTo(map);
   const tip=a.mk.getTooltip();tip.setContent((a.ps?'Drone 19':a.name.split(' (')[0])+(q.h!=null?'  '+q.h+' ft':''));tip.getElement()&&(tip.getElement().style.background=c)}
+ if(document.getElementById('fol').checked){const q=posAt(AC[0],t);if(q)map.panTo([q.lat,q.lon],{animate:false})}
  ui()}
 const live=document.getElementById('live');
 live.innerHTML=AC.map((a,i)=>`<div class="ac"><div class="n"><span class="sw" style="border-color:${a.ps?'var(--red)':'var(--amber)'};border-top-style:${a.ps?'solid':'dashed'}"></span><span id="nm${i}"></span><span class="st" id="st${i}">Not seen</span></div>
@@ -171,7 +192,7 @@ function tick(ts){if(!playing)return;const dt=last?(ts-last)/1000:0;last=ts;t+=d
 function setPlay(v){playing=v;pb.textContent=v?'Pause':'Play';last=0;if(v){if(t>=TE)t=TS;requestAnimationFrame(tick)}}
 pb.onclick=()=>setPlay(!playing);
 document.getElementById('sl').oninput=e=>{t=TS+e.target.value/1000*(TE-TS);draw()};
-document.getElementById('full').onchange=draw;
+document.getElementById('full').onchange=draw;document.getElementById('fol').onchange=draw;
 document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{t=toSec(b.dataset.j);draw()});
 fit();t=toSec('10:01:00');draw();
 }
