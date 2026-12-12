@@ -47,13 +47,13 @@ main{max-width:1240px;margin:auto;padding:14px 16px 28px;display:grid;grid-templ
 .btn:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 select{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:16px}
 label.ck{display:flex;gap:6px;align-items:center;font-size:14px;min-height:44px}
-.tl{position:relative;margin:12px 0 0 74px;height:74px}
+.tl{position:relative;margin:12px 0 0 112px;height:74px}
 .tl input{position:absolute;inset:auto 0 0 0;width:100%;margin:0;accent-color:var(--red);height:28px}
 .lane{position:absolute;left:0;right:0;height:12px;border-radius:3px;background:light-dark(#eef0f3,#1d2740)}
 .lane i{position:absolute;top:0;height:12px;border-radius:2px}
-.lane em{position:absolute;left:-74px;width:70px;top:-1px;font:600 10.5px/14px Inter;font-style:normal;color:var(--mute);pointer-events:none;z-index:1}
+.lane em{position:absolute;left:-112px;width:108px;white-space:nowrap;top:-1px;font:600 10.5px/14px Inter;font-style:normal;color:var(--mute);pointer-events:none;z-index:1}
 .step{position:absolute;top:0;bottom:26px;border-left:2px dashed var(--ink);opacity:.7}
-.ticks{margin-left:74px;display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:2px}
+.ticks{margin-left:112px;display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:2px}
 .sm{display:none}
 @media(max-width:700px){
 .hd{padding:8px 12px;gap:10px}.hd img{height:44px}.hd h1{font-size:18px}.hd p{font-size:12px;line-height:1.35}
@@ -64,8 +64,8 @@ main{padding:8px 8px 20px;gap:10px}
 .btn{padding:0 11px;font-size:14px}.btn.pri{flex:1 1 40%;font-size:16px}
 .lg{display:none}.sm{display:inline}
 label.ck{font-size:13.5px;min-height:40px;margin-right:6px}
-.tl{margin-left:54px;height:72px}.lane em{left:-54px;width:50px;font-size:10px}
-.ticks{margin-left:54px;font-size:11px}.ticks span:nth-child(even){visibility:hidden}
+.tl{margin-left:96px;height:72px}.lane em{left:-96px;width:94px;font-size:9.5px}
+.ticks{margin-left:96px;font-size:11px}.ticks span:nth-child(even){visibility:hidden}
 .tl input{height:36px}
 .card{padding:12px}.card h2{font-size:16px}
 .ac dd{font-size:15px}.ac .n{font-size:14px}
@@ -84,7 +84,7 @@ aside{display:grid;gap:12px;align-content:start;grid-row:span 2;order:3}
 .ac:first-of-type{border-top:0;padding-top:2px}
 .ac .n{display:flex;align-items:center;gap:8px;font-weight:600}
 .sw{width:26px;height:0;border-top:3px solid;flex:none}
-.st{margin-left:auto;font-size:12px;padding:2px 8px;border-radius:99px;background:light-dark(#eef0f3,#22304d);color:var(--mute)}
+.st{margin-left:auto;white-space:nowrap;flex:none;font-size:12px;padding:2px 8px;border-radius:99px;background:light-dark(#eef0f3,#22304d);color:var(--mute)}
 .st.on{background:#16a34a;color:#fff}
 .ac dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:6px 0 0;gap:4px}
 .ac dt{font-size:11.5px;color:var(--mute)}.ac dd{margin:0;font:700 17px/1.2 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
@@ -97,8 +97,8 @@ aside{display:grid;gap:12px;align-content:start;grid-row:span 2;order:3}
 <details class="card key" id="key" open><summary><h2>Key</h2></summary>
 <div><span class="sw" style="border-color:#3b82f6"></span>Drone 19, before step-off: towers, rooftops, route clears</div>
 <div><span class="sw" style="border-color:var(--red)"></span>Drone 19, parade overwatch from 10:00</div>
-<div><span class="sw" style="border-color:var(--amber);border-top-style:dashed"></span>Non-public-safety drone, not part of the operation</div>
-<div><span style="color:var(--amber);font-weight:700;width:26px;text-align:center">✕</span>Non-public-safety pilot location</div>
+<div><span class="sw" style="border-color:var(--amber);border-top-style:dashed"></span>Drone not part of the event</div>
+<div><span style="color:var(--amber);font-weight:700;width:26px;text-align:center">✕</span>Pilot of a drone not part of the event</div>
 <div><span style="color:var(--gold);font-size:18px;width:26px;text-align:center">★</span>Launch: Mamma Mia's rooftop</div>
 <p style="font-size:12px;color:var(--mute);margin:8px 0 0">Imagery © Esri. Positions and heights come from Remote ID broadcasts. Height is above each drone's takeoff point. A drone disappears where its signal was not received.</p></details>
 </aside>
@@ -106,7 +106,7 @@ aside{display:grid;gap:12px;align-content:start;grid-row:span 2;order:3}
 <div class="row">
 <button class="btn pri" id="play">Play</button>
 <select id="spd" aria-label="Playback speed"><option value="30">30×</option><option value="60" selected>60×</option><option value="120">120×</option><option value="300">300×</option></select>
-<button class="btn" data-j="08:44:00">Start</button><button class="btn" data-j="09:58:30">Step-off</button><button class="btn" data-j="10:16:00"><span class="lg">Both outside drones</span><span class="sm">Outside drones</span></button>
+<button class="btn" data-j="08:44:00">Start</button><button class="btn" data-j="09:58:30">Step-off</button><button class="btn" data-j="10:16:00"><span class="lg">Both non-event drones</span><span class="sm">Non-event drones</span></button>
 <label class="ck"><input type="checkbox" id="full" checked> Full tracks</label><label class="ck"><input type="checkbox" id="fol"> Follow Drone 19</label>
 </div>
 <div class="tl" id="tl"><input type="range" id="sl" min="0" max="1000" step="1" value="0" aria-label="Playback time"></div>
@@ -119,6 +119,7 @@ aside{display:grid;gap:12px;align-content:start;grid-row:span 2;order:3}
 {
 const D=JSON.parse(document.getElementById('dat').textContent);
 const T0=D.t0, AC=D.ac;
+const LB=a=>a.ps?'Drone 19':'Not part of event '+(a.id==='U1'?'A':'B');
 const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);const CC={};
 const css=n=>CC[n]??=(probe.style.color=`var(${n})`,getComputedStyle(probe).color);
 new MutationObserver(()=>{for(const k in CC)delete CC[k];draw()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
@@ -147,7 +148,7 @@ for(const a of AC){
    const pl=L.polyline([],{color:COL[k],weight:a.ps?3:2.6,opacity:.95,dashArray:a.ps?null:'7 5',interactive:false}).addTo(map);
    lines.push({a,pts,pl,halo,n:-1})}}
  if(!a.ps)L.marker(a.op,{icon:L.divIcon({className:'',html:'<svg width="20" height="20" viewBox="-10 -10 20 20"><path d="M-7,-7L7,7M7,-7L-7,7" stroke="#000" stroke-width="6"/><path d="M-7,-7L7,7M7,-7L-7,7" stroke="#f08c00" stroke-width="3.5"/></svg>',iconSize:[20,20],iconAnchor:[10,10]})}).addTo(map)
-  .bindTooltip(a.name.split(' (')[0]+' pilot',{permanent:true,direction:'left',offset:[-10,0],className:'pl'});
+  .bindTooltip(LB(a)+' pilot',{permanent:true,direction:'left',offset:[-10,0],className:'pl'});
  a.mk=L.circleMarker(LA,{radius:a.ps?9:7,color:'#fff',weight:2.5,fillOpacity:1,fillColor:a.ps?COL.par:COL.np});
  a.mk.bindTooltip('',{permanent:true,direction:'right',offset:[10,0],className:'tag'});
 }
@@ -165,13 +166,13 @@ function draw(){
   L_.pl.setLatLngs(ll);if(L_.halo)L_.halo.setLatLngs(ll)}
  for(const a of AC){const q=posAt(a,t);if(!q){if(map.hasLayer(a.mk))a.mk.remove();continue}
   const c=a.ps?(t<STEP?COL.pre:COL.par):COL.np;a.mk.setLatLng([q.lat,q.lon]).setStyle({fillColor:c});if(!map.hasLayer(a.mk))a.mk.addTo(map);
-  const tip=a.mk.getTooltip();tip.setContent((a.ps?'Drone 19':a.name.split(' (')[0])+(q.h!=null?'  '+q.h+' ft':''));tip.getElement()&&(tip.getElement().style.background=c)}
+  const tip=a.mk.getTooltip();tip.setContent(LB(a)+(q.h!=null?'  '+q.h+' ft':''));tip.getElement()&&(tip.getElement().style.background=c)}
  if(document.getElementById('fol').checked){const q=posAt(AC[0],t);if(q)map.panTo([q.lat,q.lon],{animate:false})}
  ui()}
 const live=document.getElementById('live');
 live.innerHTML=AC.map((a,i)=>`<div class="ac"><div class="n"><span class="sw" style="border-color:${a.ps?'var(--red)':'var(--amber)'};border-top-style:${a.ps?'solid':'dashed'}"></span><span id="nm${i}"></span><span class="st" id="st${i}">Not seen</span></div>
 <dl><div><dt>Height</dt><dd id="h${i}">–</dd></div><div><dt>From launch</dt><dd id="d${i}">–</dd></div><div><dt>Seen so far</dt><dd id="m${i}">0 min</dd></div></dl></div>`).join('');
-AC.forEach((a,i)=>document.getElementById('nm'+i).textContent=a.ps?'Drone 19 · DJI Matrice 4T':a.name+(a.name.includes('Mini')?'':' · model not broadcast'));
+AC.forEach((a,i)=>document.getElementById('nm'+i).textContent=a.ps?'Drone 19 · DJI Matrice 4T':'Not part of event · Drone '+(a.id==='U1'?'A, model not broadcast':'B, DJI Mini 5 Pro'));
 function ui(){
  document.getElementById('clk').textContent=EST(t);
  document.getElementById('phase').textContent=t<STEP?'Before step-off':'Parade under way';
@@ -182,7 +183,7 @@ function ui(){
   let m=0;for(const s of a.segs){const e=s[s.length-1][0];if(s[0][0]<t)m+=Math.min(e,t)-s[0][0]}document.getElementById('m'+i).textContent=Math.round(m/60)+' min'})}
 // timeline lanes
 const tl=document.getElementById('tl');const pct=s=>((s-TS)/(TE-TS)*100);
-tl.insertAdjacentHTML('afterbegin',AC.map((a,i)=>`<div class="lane" style="top:${i*15}px"><em>${a.ps?'Drone 19':a.name.split(' (')[0]}</em>${a.segs.map(s=>{const l=pct(s[0][0]),r=pct(s[s.length-1][0]);
+tl.insertAdjacentHTML('afterbegin',AC.map((a,i)=>`<div class="lane" style="top:${i*15}px"><em>${LB(a)}</em>${a.segs.map(s=>{const l=pct(s[0][0]),r=pct(s[s.length-1][0]);
  if(a.ps){const m=pct(STEP);let o='';if(l<m)o+=`<i style="left:${l}%;width:${Math.max(.4,Math.min(r,m)-l)}%;background:var(--blue)"></i>`;if(r>m)o+=`<i style="left:${Math.max(l,m)}%;width:${Math.max(.4,r-Math.max(l,m))}%;background:var(--red)"></i>`;return o}
  return `<i style="left:${l}%;width:${Math.max(.5,r-l)}%;background:repeating-linear-gradient(45deg,var(--amber) 0 4px,transparent 4px 6px);outline:1px solid var(--amber)"></i>`}).join('')}</div>`).join('')+`<div class="step" style="left:${pct(STEP)}%"></div>`);
 document.getElementById('tk').innerHTML=['8:40','9:15','9:50','10:25','11:00','11:35'].map(x=>`<span>${x}</span>`).join('')+'<span>11:55</span>';

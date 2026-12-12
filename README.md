@@ -7,7 +7,7 @@ Western Wake Fire Rescue Drone Unit (Car 19 / Drone 19) overwatch for Holly Spri
 An animated playback of Remote ID tracks on satellite imagery:
 
 - **Drone 19 (DJI Matrice 4T):** solid blue before the 10:00 step-off, solid red during the parade.
-- **Non-public-safety drones:** dashed amber, with ✕ marking each pilot's location. These were not part of the operation.
+- **Drones not part of the event:** dashed amber, with ✕ marking each pilot's location.
 
 Heights are above each drone's takeoff point. Imagery © Esri.
 
